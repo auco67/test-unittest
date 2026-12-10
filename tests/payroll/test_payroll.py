@@ -12,14 +12,14 @@ class TestPayrollWeekdayScheduledWorker(TestCase):
     休憩時間:1
     勤務日区分:平日
     """
-    hanako = Woker(
+    worker = Woker(
         "Hanako",
         datetime(2026,12,8,9,0),
         datetime(2026,12,8,18,0),
         timedelta(hours=1),
         True
     )
-    payroll = Payroll(hanako, 1000)
+    payroll = Payroll(worker, 1000)
 
     def test_scheduled_salary(self):
         """総合労働時間の賃金"""
@@ -46,14 +46,14 @@ class TestPayrollWeekdayOvertimeWorker(TestCase):
     休憩時間:1
     勤務日区分:平日
     """
-    taro = Woker(
+    worker = Woker(
         "Taro",
         datetime(2026,12,8,9,0),
         datetime(2026,12,8,20,0),
         timedelta(hours=1),
         True
     )
-    payroll = Payroll(taro, 1000)
+    payroll = Payroll(worker, 1000)
 
     def test_scheduled_salary(self):
         """所定内労働時間の賃金"""
@@ -80,14 +80,14 @@ class TestPayrollHolidayWorker(TestCase):
     休憩時間:1
     勤務日区分:休日
     """
-    jiro = Woker(
+    worker = Woker(
         "Jiro",
         datetime(2026,12,12,9,0),
         datetime(2026,12,12,17,0),
         timedelta(hours=1),
         False
     )
-    payroll = Payroll(jiro, 1000)
+    payroll = Payroll(worker, 1000)
 
     def test_scheduled_salary(self):
         """所定内労働時間の賃金"""
