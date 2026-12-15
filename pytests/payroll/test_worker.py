@@ -4,7 +4,7 @@ import pytest
 
 class TestWeekdayScheduledWorker:
 
-    @pytest.fixture(autouse=True)
+    @pytest.fixture
     def setUp(self):
         """
         所定内労働者：Taroさんの勤怠時間
@@ -21,25 +21,25 @@ class TestWeekdayScheduledWorker:
             is_weekday=True
         )
 
-    def test_total_worktime(self):
+    def test_total_worktime(self,setUp):
         """総合労働時間の評価"""
         assert self.taro.total_worktime == 8.0
 
-    def test_scheduled_worktime(self):
+    def test_scheduled_worktime(self,setUp):
         """所定内労働時間の評価"""
         assert self.taro.scheduled_worktime == 8.0
 
-    def test_overtime(self):
+    def test_overtime(self,setUp):
         """所定外労働時間の評価"""
         assert self.taro.over_worktime == 0.0
 
-    def test_holiday_overtime(self):
+    def test_holiday_overtime(self,setUp):
         """休日労働時間の評価"""
         assert self.taro.holiday_worktime == 0.0
 
 class TestWeekdayOvertimeWorker:
 
-    @pytest.fixture(autouse=True)
+    @pytest.fixture
     def setUp(self):
         """
         所定外労働者：Jiroさんの勤怠時間
@@ -56,25 +56,25 @@ class TestWeekdayOvertimeWorker:
             is_weekday=True
         )
 
-    def test_total_worktime(self):
+    def test_total_worktime(self,setUp):
         """総合労働時間の評価"""
         assert self.jiro.total_worktime == 9.0
 
-    def test_scheduled_worktime(self):
+    def test_scheduled_worktime(self,setUp):
         """所定内労働時間の評価"""
         assert self.jiro.scheduled_worktime == 8.0
 
-    def test_overtime(self):
+    def test_overtime(self,setUp):
         """所定外労働時間の評価"""
         assert self.jiro.over_worktime == 1.0
 
-    def test_holiday_overtime(self):
+    def test_holiday_overtime(self,setUp):
         """休日労働時間の評価"""
         assert self.jiro.holiday_worktime == 0.0
 
 class TestHolidayWorker:
 
-    @pytest.fixture(autouse=True)
+    @pytest.fixture
     def setUp(self):
         """
         所定外労働者：Saburoさんの勤怠時間
@@ -91,18 +91,18 @@ class TestHolidayWorker:
             is_weekday=False
         )
 
-    def test_total_worktime(self):
+    def test_total_worktime(self,setUp):
         """総合労働時間の評価"""
         assert self.saburo.total_worktime == 7.0
 
-    def test_scheduled_worktime(self):
+    def test_scheduled_worktime(self,setUp):
         """所定内労働時間の評価"""
         assert self.saburo.scheduled_worktime == 0.0
 
-    def test_overtime(self):
+    def test_overtime(self,setUp):
         """所定外労働時間の評価"""
         assert self.saburo.over_worktime == 0.0
 
-    def test_holiday_overtime(self):
+    def test_holiday_overtime(self,setUp):
         """休日労働時間の評価"""
         assert self.saburo.holiday_worktime == 7.0

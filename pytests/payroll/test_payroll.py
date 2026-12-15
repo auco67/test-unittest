@@ -5,7 +5,7 @@ from src.payroll.payroll import Payroll
 
 class TestPayrollWeekdayScheduledWorker:
 
-    @pytest.fixture(autouse=True)
+    @pytest.fixture
     def setUp(self):
         """
         所定内労働の場合（時給：1000円）
@@ -24,25 +24,25 @@ class TestPayrollWeekdayScheduledWorker:
         )
         self.payroll = Payroll(self.worker, 1000)
 
-    def test_total_salary(self):
+    def test_total_salary(self,setUp):
         """総合労働時間の賃金"""
         assert self.payroll.total_salary == 8000
 
-    def test_scheduled_salary(self):
+    def test_scheduled_salary(self,setUp):
         """所定内労働時間の賃金"""
         assert self.payroll.scheduled_salary == 8000
 
-    def test_overtime_salary(self):
+    def test_overtime_salary(self,setUp):
         """所定外労働時間の賃金"""
         assert self.payroll.overtime_salary == 0
 
-    def test_holiday_salary(self):
+    def test_holiday_salary(self,setUp):
         """休日労働時間の賃金"""
         assert self.payroll.holiday_salary == 0
 
 class TestPayrollWeekdayOvertimeWorker:
 
-    @pytest.fixture(autouse=True)
+    @pytest.fixture
     def setUp(self):
         """
         所定外労働の場合（時給：1000円）
@@ -61,25 +61,25 @@ class TestPayrollWeekdayOvertimeWorker:
         )
         self.payroll = Payroll(self.worker, 1000)
 
-    def test_total_salary(self):
+    def test_total_salary(self,setUp):
         """総合労働時間の賃金"""
         assert self.payroll.total_salary == 10500
 
-    def test_scheduled_salary(self):
+    def test_scheduled_salary(self,setUp):
         """所定内労働時間の賃金"""
         assert self.payroll.scheduled_salary == 8000
 
-    def test_overtime_salary(self):
+    def test_overtime_salary(self,setUp):
         """所定外労働時間の賃金"""
         assert self.payroll.overtime_salary == 2500
 
-    def test_holiday_salary(self):
+    def test_holiday_salary(self,setUp):
         """休日労働時間の賃金"""
         assert self.payroll.holiday_salary == 0
 
 class TestPayrollHolidayWorker:
 
-    @pytest.fixture(autouse=True)
+    @pytest.fixture
     def setUp(self):
         """
         休日労働の場合（時給：1000円）
@@ -98,18 +98,18 @@ class TestPayrollHolidayWorker:
         )
         self.payroll = Payroll(self.worker, 1000)
 
-    def test_total_salary(self):
+    def test_total_salary(self,setUp):
         """総合労働時間の賃金"""
         assert self.payroll.total_salary == 9450
 
-    def test_scheduled_salary(self):
+    def test_scheduled_salary(self,setUp):
         """所定内労働時間の賃金"""
         assert self.payroll.scheduled_salary == 0
 
-    def test_overtime_salary(self):
+    def test_overtime_salary(self,setUp):
         """所定外労働時間の賃金"""
         assert self.payroll.overtime_salary == 0
 
-    def test_holiday_salary(self):
+    def test_holiday_salary(self,setUp):
         """休日労働時間の賃金"""
         assert self.payroll.holiday_salary == 9450
